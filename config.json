@@ -1,0 +1,7 @@
+{
+    "work_duration": 25,
+    "break_duration": 5,
+    "delay_duration": 10,
+    "auto_start": true,
+    "theme": "light"
+}
