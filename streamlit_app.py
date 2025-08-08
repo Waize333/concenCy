@@ -57,6 +57,16 @@ def format_duration(total_seconds):
     else:
         return f"{mins}m"
 
+def play_sound(sound_file):
+    st.markdown(
+        f"""
+        <audio autoplay>
+            <source src="{sound_file}" type="audio/wav">
+        </audio>
+        """,
+        unsafe_allow_html=True
+    )
+
 # Initialize session state
 if "config" not in st.session_state:
     st.session_state.config = load_config()
@@ -426,6 +436,12 @@ if st.session_state.timer_active and st.session_state.start_time:
     # Check if timer finished
     if st.session_state.remaining_time <= 0:
         st.session_state.timer_active = False
+        
+        # Play sound notification
+        if st.session_state.is_work_session:
+            play_sound("sounds/work_end.wav")
+        else:
+            play_sound("sounds/break_end.wav")
         
         # Update stats
         if st.session_state.is_work_session:
