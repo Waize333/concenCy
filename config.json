@@ -1,7 +1,11 @@
 {
-    "work_duration": 25,
-    "break_duration": 5,
+    "work_duration": 19,
+    "break_duration": 12,
     "delay_duration": 10,
     "auto_start": true,
-    "theme": "light"
+    "theme": "dark",
+    "work_sessions_completed": 0,
+    "break_sessions_completed": 0,
+    "total_work_time": 0,
+    "total_break_time": 0
 }

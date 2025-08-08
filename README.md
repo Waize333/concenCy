@@ -1,123 +1,258 @@
-# Concen-cy
+# 🎯 ConcenCy - Modern Focus Timer
 
-A modern, minimalist focus timer application built with PyQt6. Concen-cy helps you maintain productivity using the Pomodoro Technique with customizable work and break intervals.
+A sleek, web-based Pomodoro timer application built with Streamlit that helps you maintain productivity through focused work sessions and strategic breaks.
 
-## Features
+![ConcenCy Screenshot](screenshot.png)
 
-- **Customizable Timers**: Set work duration (1-120 minutes) and break duration (1-60 minutes)
-- **Vertical Sliders**: Intuitive slider controls with manual input fields
-- **Session Tracking**: Monitor completed sessions and total time spent
-- **Sound Alerts**: Optional 10-second audio notifications when cycles end
-- **Auto-start**: Automatically begin the next cycle
-- **Theme Toggle**: Switch between light and dark modes
-- **System Tray**: Minimize to system tray functionality
-- **Reset Function**: Reset timer and session statistics
-- **Resizable Window**: Drag corners to resize to your preferred size
+## ✨ Features
 
-## Installation
+- 🔥 **Customizable Timers** - Set your preferred work and break durations
+- 📊 **Session Tracking** - Monitor your productivity with detailed statistics
+- 🌙 **Dual Themes** - Choose between light and dark modes
+- 🔄 **Auto-Start** - Automatically begin the next session when one completes
+- 🌐 **Web Interface** - Accessible from any browser, no installation hassle
+- 📱 **Responsive Design** - Works perfectly on desktop, tablet, and mobile
+- 💾 **Session Persistence** - Your settings and stats are automatically saved
+- 🎉 **Visual Feedback** - Celebrations when you complete sessions
 
-### Prerequisites
+## 🚀 Quick Start
 
-- Python 3.8 or higher
-- PyQt6
-
-### Install Dependencies
+### Option 1: Run Directly (Recommended for Development)
 
 ```bash
-pip install -r requirements.txt
+# Clone the repository
+git clone https://github.com/yourusername/concen-cy.git
+cd concen-cy
+
+# Install dependencies
+pip install streamlit
+
+# Run the application
+streamlit run app.py
 ```
 
-### Run from Source
+The app will automatically open in your default browser at `http://localhost:8501`
+
+### Option 2: Install as Debian Package
 
 ```bash
-python main.py
-```
-
-## Building Executables
-
-### For Linux/macOS:
-
-```bash
+# Build the package
 chmod +x build.sh
 ./build.sh
+
+# Install the package
+sudo dpkg -i concen-cy_1.0.0_amd64.deb
+
+# Launch from applications menu or terminal
+concen-cy
 ```
 
-### For Windows:
+## 📋 Requirements
 
-```batch
-build.bat
-```
+- **Python 3.7+**
+- **Streamlit 1.28.0+**
+- **Web Browser** (Chrome, Firefox, Safari, Edge)
 
-### Manual Build:
+### System Dependencies (for .deb package)
 
-```bash
-pip install pyinstaller
-pyinstaller --clean focus-timer.spec
-```
+- `python3`
+- `python3-pip`
+- `xdg-utils` (for opening browser)
 
-## Output
+## 🎮 Usage
 
-After building, you'll find the executable in:
+1. **Set Your Timers**: Use the sliders to customize work and break durations
+2. **Start Focus Session**: Click the START button to begin your focus session
+3. **Take Breaks**: The timer automatically switches to break mode when work is complete
+4. **Track Progress**: View your session statistics at the bottom of the page
+5. **Customize Experience**: Toggle dark mode and auto-start options
 
-- **Linux/Windows**: `dist/concen-cy/concen-cy`
-- **macOS**: `dist/concen-cy.app`
+### Keyboard Navigation
 
-## Usage
+- **Spacebar**: Start/Pause timer (when focused on start button)
+- **R**: Reset timer (when focused on reset button)
 
-1. **Set Durations**: Use the vertical sliders or input fields to set your preferred work and break durations
-2. **Start Timer**: Click the START button to begin your focus session
-3. **Monitor Progress**: Watch the large timer display and track your session statistics
-4. **Pause/Resume**: Use the PAUSE button to temporarily stop the timer
-5. **Reset**: Use the RESET button to clear the timer and session stats
-6. **Auto-cycle**: Enable "Auto-start next cycle" for seamless transitions
-7. **Themes**: Toggle between light and dark themes for your preference
+## 🛠️ Development
 
-## File Structure
+### Project Structure
 
 ```
 concen-cy/
-├── main.py                 # Application entry point
-├── ui_main.py             # Main UI and application logic
-├── config.json            # Configuration settings
-├── focus-timer.spec       # PyInstaller configuration
-├── build.sh              # Build script (Linux/macOS)
-├── build.bat             # Build script (Windows)
-├── requirements.txt      # Python dependencies
-├── README.md            # This file
-├── .gitignore          # Git ignore rules
-├── sounds/             # Audio files (optional)
-│   ├── work_end.wav
-│   └── break_end.wav
-└── icon.png           # Application icon
+├── app.py              # Main Streamlit application
+├── requirements.txt    # Python dependencies
+├── build.sh           # Debian package builder
+├── config.json        # User configuration (auto-generated)
+├── icon.png           # Application icon
+└── README.md          # This file
 ```
 
-## Configuration
+### Building from Source
 
-The app saves settings in `config.json`:
+```bash
+# Clone and navigate
+git clone https://github.com/yourusername/concen-cy.git
+cd concen-cy
 
-- Work and break durations
-- Theme preference (light/dark)
-- Auto-start option
+# Test the application
+streamlit run app.py
 
-## Sound Files
+# Build .deb package
+./build.sh
+```
 
-Place optional sound files in the `sounds/` directory:
+### Configuration
 
-- `work_end.wav` - Plays when work session ends
-- `break_end.wav` - Plays when break session ends
+The app automatically creates a `config.json` file to store:
 
-The app works without sound files - they're completely optional.
+- Timer durations
+- Theme preferences
+- Auto-start settings
+- Session statistics
 
-## System Requirements
+Example `config.json`:
 
-- **Windows**: Windows 10 or later
-- **macOS**: macOS 10.14 or later
-- **Linux**: Most modern distributions with X11 support
+```json
+{
+    "work_duration": 25,
+    "break_duration": 5,
+    "auto_start": true,
+    "theme": "light",
+    "work_sessions_completed": 12,
+    "break_sessions_completed": 11,
+    "total_work_time": 1800,
+    "total_break_time": 550
+}
+```
 
-## License
+## 📦 Installation Options
 
-This project is open source. Feel free to modify and distribute.
+### Debian/Ubuntu Systems
 
-## Contributing
+```bash
+# Download and install the .deb package
+sudo dpkg -i concen-cy_1.0.0_amd64.deb
 
-Contributions are welcome! Please feel free to submit pull requests or open issues for bugs and feature requests.
+# Fix any dependency issues
+sudo apt-get install -f
+```
+
+### Manual Installation
+
+```bash
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Run the application
+streamlit run app.py
+```
+
+### Docker (Optional)
+
+```bash
+# Build Docker image
+docker build -t concen-cy .
+
+# Run container
+docker run -p 8501:8501 concen-cy
+```
+
+## 🔧 Configuration
+
+### Environment Variables
+
+- `STREAMLIT_SERVER_PORT`: Change the default port (default: 8501)
+- `STREAMLIT_SERVER_HEADLESS`: Run without browser auto-open (default: false)
+
+### Command Line Options
+
+```bash
+# Run on different port
+streamlit run app.py --server.port 8502
+
+# Run in headless mode
+streamlit run app.py --server.headless=true
+```
+
+## 🚨 Troubleshooting
+
+### Common Issues
+
+**App doesn't open in browser:**
+
+```bash
+# Manually open browser to
+http://localhost:8501
+```
+
+**Permission denied error:**
+
+```bash
+chmod +x build.sh
+```
+
+**Python dependencies missing:**
+
+```bash
+pip install --upgrade streamlit
+```
+
+**Port already in use:**
+
+```bash
+# Kill existing Streamlit processes
+pkill -f "streamlit run"
+
+# Or use a different port
+streamlit run app.py --server.port 8502
+```
+
+### Uninstallation
+
+**Remove .deb package:**
+
+```bash
+sudo apt-get remove concen-cy
+```
+
+**Clean manual installation:**
+
+```bash
+rm -rf concen-cy/
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+### Development Guidelines
+
+- Follow PEP 8 style guidelines
+- Add comments for complex logic
+- Test the application before submitting PRs
+- Update documentation for new features
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Built with [Streamlit](https://streamlit.io/) - Amazing Python web framework
+- Inspired by the [Pomodoro Technique®](https://francescocirillo.com/pages/pomodoro-technique)
+- Icons from [Emoji](https://emojipedia.org/)
+
+## 📞 Support
+
+- 🐛 **Bug Reports**: [GitHub Issues](https://github.com/yourusername/concen-cy/issues)
+- 💡 **Feature Requests**: [GitHub Discussions](https://github.com/yourusername/concen-cy/discussions)
+- 📧 **Email**: contact@concen-cy.app
+
+---
+
+**Happy focusing! 🎯**
+
+*Made with ❤️ for productive developers*
