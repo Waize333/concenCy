@@ -314,7 +314,7 @@ QCheckBox::indicator:checked {
 class FocusApp(QWidget):
     def __init__(self, config):
         super().__init__()
-        self.setWindowTitle("Focus")
+        self.setWindowTitle("ConcenCy")
         self.setWindowIcon(QIcon("icon.png"))
         self.resize(550, 350) 
 
